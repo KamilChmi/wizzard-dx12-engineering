@@ -1,0 +1,23 @@
+name: Verify C++ demonstrations
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, ubsan: "OFF", label: "Linux / GCC"}
+          - {os: ubuntu-latest, ubsan: "ON", label: "Linux / GCC / UBSan"}
+          - {os: windows-latest, ubsan: "OFF", label: "Windows / MSVC"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DWIZZARD_UBSAN=${{ matrix.ubsan }}
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
