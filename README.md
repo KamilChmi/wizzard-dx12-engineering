@@ -1,5 +1,9 @@
 # WIZZARD DX12 Engineering
 
+**WIZZARD Interactive** · C++17 graphics engineering
+
+[![Verification](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/workflows/verify.yml)
+
 I use these dependency-free C++17 programs to demonstrate three problems I worked on while bringing native Direct3D 12 into the WIZZARD4S offline client: fence-driven resource retirement, pinned-cache admission, and detecting a loss of frame progression.
 
 | Demonstration | What I verify |
@@ -10,7 +14,7 @@ I use these dependency-free C++17 programs to demonstrate three problems I worke
 
 [Architecture and evidence boundaries](docs/architecture.md) · [Verification](docs/verification.md) · [Provenance](docs/provenance.md) · [WIZZARD4S case study and gameplay evidence](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/README.md)
 
-## Reproduce
+## Quick Start
 
 With CMake 3.20+ and a C++17 compiler:
 
@@ -20,6 +24,6 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-On Linux with GCC or Clang, add `-DWIZZARD_UBSAN=ON` to configure the sanitizer build. On Windows, use a Visual Studio Developer PowerShell or a CMake configuration that can discover MSVC. No game, GPU, Windows SDK or Direct3D device is required to exercise these models.
+On Linux with GCC or Clang, add `-DWIZZARD_UBSAN=ON` to configure the sanitizer build. On Windows, use a Visual Studio Developer PowerShell or a CMake configuration that can discover MSVC. The examples do not link to Direct3D or require the game or a GPU. When using MSVC, install the normal C++ desktop toolchain.
 
 These programs are standalone illustrations, not a graphics API wrapper or a complete engine. Actual rendering evidence is linked from the separate case study.
