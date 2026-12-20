@@ -4,7 +4,7 @@
 
 [![Verification](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/workflows/verify.yml)
 
-I use these dependency-free C++17 programs to demonstrate three problems I worked on while bringing native Direct3D 12 into the WIZZARD4S offline client: fence-driven resource retirement, pinned-cache admission, and detecting a loss of frame progression.
+While bringing native Direct3D 12 into the WIZZARD4S offline client, I worked on retiring resources safely, protecting pinned cache entries and detecting gaps in frame delivery. These standalone C++17 tests model those decisions independently of Direct3D and GPU hardware.
 
 | Demonstration | What I verify |
 | --- | --- |
@@ -26,4 +26,6 @@ ctest --test-dir build -C Release --output-on-failure
 
 On Linux with GCC or Clang, add `-DWIZZARD_UBSAN=ON` to configure the sanitizer build. On Windows, use a Visual Studio Developer PowerShell or a CMake configuration that can discover MSVC. The examples do not link to Direct3D or require the game or a GPU. When using MSVC, install the normal C++ desktop toolchain.
 
-These programs are standalone illustrations, not a graphics API wrapper or a complete engine. Actual rendering evidence is linked from the separate case study.
+## Verification
+
+All three CTest targets passed on Windows/MSVC, Linux/GCC, and Linux/GCC with UBSan in the [hosted verification run](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/runs/50604303464). The [verification notes](docs/verification.md) explain the scope of the checks.
