@@ -10,7 +10,7 @@ While bringing native Direct3D 12 into the WIZZARD4S offline client, I worked on
 | --- | --- |
 | [Fence retirement](src/fence_retirement.cpp) | A resource remains owned until its qualifying fence completes; invalid fences and regressing completion are rejected. |
 | [Cache admission](src/gpu-cache-admission.cpp) | A recording pin or an in-flight fence protects its resource; failed admission leaves the existing cache unchanged. |
-| [Rendering continuity](src/rendering-continuity.cpp) | Successful Present calls alone do not satisfy a scenario; first, intermediate and trailing frame gaps count. |
+| [Rendering continuity](src/rendering-continuity.cpp) | Checks the time to the first frame and the gaps between and after presented frames. |
 
 [Architecture and evidence boundaries](docs/architecture.md) · [Verification](docs/verification.md) · [Provenance](docs/provenance.md) · [WIZZARD4S case study and gameplay evidence](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/README.md)
 

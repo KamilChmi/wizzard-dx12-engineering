@@ -1,6 +1,6 @@
 # Verification
 
-CMake registers each unchanged program as a test. They return nonzero on failure; checks stay active in Release mode.
+CMake registers the three demonstrations as tests. They return nonzero on failure; checks stay active in Release mode.
 
 | Program | Scope |
 | --- | --- |
