@@ -29,3 +29,7 @@ On Linux with GCC or Clang, add `-DWIZZARD_UBSAN=ON` to configure the sanitizer 
 ## Verification
 
 All three CTest targets passed on Windows/MSVC, Linux/GCC, and Linux/GCC with UBSan in the [hosted verification run](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/runs/50604303464). The [verification notes](docs/verification.md) explain the scope of the checks.
+
+### Join the conversation
+
+Follow WIZZARD4S rendering progress and discuss DirectX 12 engineering in the [official WIZZARD Interactive Discord](https://discord.gg/K6xVHGqWfK).
