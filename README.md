@@ -14,6 +14,10 @@ While bringing native Direct3D 12 into the WIZZARD4S offline client, I worked on
 
 [Architecture and evidence boundaries](docs/architecture.md) · [Verification](docs/verification.md) · [Provenance](docs/provenance.md) · [WIZZARD4S case study and gameplay evidence](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/README.md)
 
+## WIZZARD4S development milestone — December 25, 2026
+
+HF36 connects the online world-state module to the native DX12 client packet path, including session initialization and server position correction. My development report records **17/17 scoped world-entry checks** and three modified C++ files compiled. Full client linking and real online gameplay remain pending. These results are separate from the standalone C++17 tests in this repository.
+
 ## Quick Start
 
 With CMake 3.20+ and a C++17 compiler:
