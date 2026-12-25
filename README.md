@@ -16,7 +16,13 @@ While bringing native Direct3D 12 into the WIZZARD4S offline client, I worked on
 
 ## WIZZARD4S development milestone — December 25, 2026
 
-HF36 connects the online world-state module to the native DX12 client packet path, including session initialization and server position correction. My development report records **17/17 scoped world-entry checks** and three modified C++ files compiled. Full client linking and real online gameplay remain pending. These results are separate from the standalone C++17 tests in this repository.
+| **7/7** | **167/181** | **25** | **17/17** |
+| :---: | :---: | :---: | :---: |
+| Local services running | SQL requirements covered (92.3%) | Gameplay handlers restored in prepared code | Scoped HF36 world-entry checks passed |
+
+HF35 was deployed locally. HF36 integrates the online world-state module into native DX12 candidate source: three modified C++ files compiled and 17/17 scoped entry checks passed. Three fixes have compile-only evidence, and 23 reported SafeSEH errors still prevent full-client linking. No online gameplay or private multiplayer is claimed. The 92.3% is SQL requirements coverage, not game completion; the private development results are distinct from this repository's standalone C++17 tests.
+
+[Project case study](https://github.com/KamilChmi/KamilChmi/blob/main/case-studies/wizzard4s.md) · [Engineering evidence](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/engineering-report.md#december-25-milestones-and-evidence) · [History](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/engineering-history.md) · [Architecture](https://github.com/KamilChmi/KamilChmi/blob/main/projects/wizzard4s/engineering-diagrams.md#december-25-current-integration) · [Original offline gameplay](https://youtu.be/N5HgFOyUruA).
 
 ## Quick Start
 
@@ -32,7 +38,7 @@ On Linux with GCC or Clang, add `-DWIZZARD_UBSAN=ON` to configure the sanitizer 
 
 ## Verification
 
-All three CTest targets passed on Windows/MSVC, Linux/GCC, and Linux/GCC with UBSan in the [hosted verification run](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/runs/50604303464). The [verification notes](docs/verification.md) explain the scope of the checks.
+All three CTest targets passed on Windows/MSVC, Linux/GCC, and Linux/GCC with UBSan in the [hosted verification run](https://github.com/KamilChmi/wizzard-dx12-engineering/actions/runs/51857306996). The [verification notes](docs/verification.md) explain the scope of the checks.
 
 ### Join the conversation
 
